@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Syu'abul Iman - Kelas X Fase E</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Amiri (Arabic font) -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #064e3b 0%, #022c22 100%);
+        }
+        .arabic {
+            font-family: 'Amiri', serif;
+        }
+        /* Custom scrollbar for content panels */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.5);
+        }
+        /* Glassmorphism styling */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateY(-2px);
+        }
+        /* Golden shadow text effect */
+        .gold-glow {
+            text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex items-center justify-center p-2 md:p-4 overflow-x-hidden">
+
+    <!-- Container Utama: Mengunci Aspek Rasio 16:9 pada layar lebar -->
+    <div class="w-full max-w-7xl aspect-[16/9] glass-panel rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-emerald-500/30 relative">
+        
+        <!-- Header / Bar Identitas -->
+        <header class="bg-gradient-to-r from-emerald-950/80 via-teal-950/80 to-slate-950/80 px-6 py-3 border-b border-emerald-500/20 flex flex-col sm:flex-row justify-between items-center gap-3 z-10">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500/20 p-2 rounded-xl border border-emerald-500/40 text-emerald-400">
+                    <i class="fa-solid fa-tree text-2xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg md:text-xl text-emerald-400 tracking-wide gold-glow">SYU'ABUL IMAN</h1>
+                    <p class="text-xs text-slate-300 font-medium">Media Pembelajaran Interaktif Cabang-cabang Iman • Kelas X Fase E</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col items-end text-right">
+                <span class="text-xs text-amber-400 font-semibold bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">
+                    <i class="fa-solid fa-graduation-cap mr-1"></i> Kurikulum Merdeka
+                </span>
+                <span class="text-[11px] text-slate-400 mt-1">
+                    Penyusun: <strong class="text-slate-200">Sahrudin, S.Pd.I., Gr</strong> | SMA N 8 Kota Jayapura
+                </span>
+            </div>
+        </header>
+
+        <!-- Area Konten Utama: Terbagi menjadi Sisi Kiri (Fitur) & Sisi Kanan (Assemblr 3D) -->
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+            
+            <!-- 10 KIRI: Panel Fitur Pembelajaran -->
+            <div class="w-full md:w-1/2 flex flex-col border-r border-emerald-500/10 overflow-hidden bg-slate-950/30">
+                
+                <!-- Tab Menu Navigasi Sisi Kiri -->
+                <nav class="flex border-b border-emerald-500/10 p-2 bg-emerald-950/20 gap-2">
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-emerald-600 text-white shadow-lg shadow-emerald-900/40">
+                        <i class="fa-solid fa-bullseye"></i> Tujuan
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-slate-100 hover:bg-white/5">
+                        <i class="fa-solid fa-book-open"></i> Materi
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-slate-100 hover:bg-white/5">
+                        <i class="fa-solid fa-square-check"></i> Evaluasi
+                    </button>
+                </nav>
+
+                <!-- Container Panel Konten (Scrollable) -->
+                <div class="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar relative">
+                    
+                    <!-- ================= TAB: TUJUAN PEMBELAJARAN ================= -->
+                    <div id="panel-tujuan" class="space-y-4 animate-fade-in">
+                        <div class="border-l-4 border-emerald-500 pl-3 py-1">
+                            <h2 class="text-lg font-bold text-slate-100">Tujuan Pembelajaran (TP)</h2>
+                            <p class="text-xs text-slate-400">Indikator Ketercapaian Pembelajaran Fase E</p>
+                        </div>
+
+                        <div class="grid gap-3 mt-4">
+                            <div class="glass-card p-4 rounded-xl flex items-start gap-3">
+                                <span class="bg-emerald-500/20 text-emerald-400 h-8 w-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 border border-emerald-500/30">1</span>
+                                <div>
+                                    <h4 class="font-semibold text-slate-200 text-sm">Menganalisis Definisi & Dalil</h4>
+                                    <p class="text-xs text-slate-400 mt-1">Peserta didik mampu menganalisis definisi Syu'abul Iman (cabang-cabang iman) beserta dalil naqli yang melandasinya secara kritis.</p>
+                                </div>
+                            </div>
+
+                            <div class="glass-card p-4 rounded-xl flex items-start gap-3">
+                                <span class="bg-emerald-500/20 text-emerald-400 h-8 w-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 border border-emerald-500/30">2</span>
+                                <div>
+                                    <h4 class="font-semibold text-slate-200 text-sm">Mengelompokkan 3 Pilar Iman</h4>
+                                    <p class="text-xs text-slate-400 mt-1">Peserta didik dapat mengklasifikasikan 77 cabang iman ke dalam 3 dimensi pokok: Keyakinan Hati, Pengucapan Lisan, dan Amalan Anggota Tubuh.</p>
+                                </div>
+                            </div>
+
+                            <div class="glass-card p-4 rounded-xl flex items-start gap-3">
+                                <span class="bg-emerald-500/20 text-emerald-400 h-8 w-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 border border-emerald-500/30">3</span>
+                                <div>
+                                    <h4 class="font-semibold text-slate-200 text-sm">Implementasi & Pembiasaan Akhlak</h4>
+                                    <p class="text-xs text-slate-400 mt-1">Peserta didik berkomitmen membiasakan sikap tanggung jawab, jujur, dan peduli sebagai cerminan pilar Syu'abul Iman di lingkungan sekolah & sosial.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info Petunjuk Model 3D -->
+                        <div class="bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-xl mt-4 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-info text-amber-400 text-lg mt-0.5"></i>
+                            <div>
+                                <h5 class="text-xs font-bold text-amber-300">Petunjuk Simulasi 3D Pohon Iman:</h5>
+                                <p class="text-[11px] text-amber-200/80 mt-1">
+                                    Gunakan panel simulasi di sebelah kanan untuk berinteraksi langsung dengan Pohon Iman 3D. Klik, tahan, geser untuk merotasi, gunakan scroll mouse untuk memperbesar detail cabang-cabang iman.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= TAB: URAIAN MATERI ================= -->
+                    <div id="panel-materi" class="hidden space-y-4 animate-fade-in">
+                        <div class="border-l-4 border-emerald-500 pl-3 py-1 flex justify-between items-center">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-100">Uraian Syu'abul Iman</h2>
+                                <p class="text-xs text-slate-400">Memahami 77 Cabang dalam 3 Pengelompokan Utama</p>
+                            </div>
+                        </div>
+
+                        <!-- Dalil Singkat -->
+                        <div class="glass-card p-3 rounded-xl bg-teal-950/20 text-center border-l-4 border-amber-500">
+                            <p class="arabic text-lg text-amber-300 leading-relaxed">اَلْإِيْمَانُ بِضْعٌ وَسَبْعُوْنَ شُعْبَةً ، فَأَفْضَلُهَا قَوْلُ لَا إِلٰهَ إِلَّا اللهُ ، وَأَدْنَاهَا إِمَاطَةُ الْأَذَى عَنِ الطَّرِيْقِ</p>
+                            <p class="text-[10px] text-slate-400 mt-2 italic">"Iman itu ada 70-an cabang. Yang paling utama ucapan Laa ilaha illallah, yang terendah adalah menyingkirkan rintangan dari jalan..." (HR. Muslim)</p>
+                        </div>
+
+                        <!-- Akordeon / Navigasi Sub-Materi -->
+                        <div class="space-y-2.5">
+                            <div class="glass-card rounded-xl overflow-hidden">
+                                <button onclick="toggleAccordion('materi1')" class="w-full p-3 flex justify-between items-center text-left bg-emerald-950/10 hover:bg-emerald-950/30">
+                                    <span class="font-semibold text-xs md:text-sm text-emerald-400 flex items-center gap-2">
+                                        <i class="fa-solid fa-heart"></i> 1. Ma'rifatun bil Qalbi (Hati)
+                                    </span>
+                                    <i id="icon-materi1" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200"></i>
+                                </button>
+                                <div id="content-materi1" class="hidden p-3 text-xs text-slate-300 border-t border-emerald-500/10 space-y-2 bg-slate-900/40">
+                                    <p class="font-medium text-white mb-1">Mencakup 30 cabang keimanan yang berkaitan dengan keyakinan internal dan niat sanubari:</p>
+                                    <ul class="list-disc pl-4 space-y-1 text-slate-400">
+                                        <li><strong class="text-slate-200">Iman kepada Allah SWT</strong>, para Malaikat, Kitab-Kitab, dan Rasul-Rasul.</li>
+                                        <li>Mencintai Allah dan Rasul melebihi apapun.</li>
+                                        <li>Sifat khauf (takut) dan raja' (berharap) hanya kepada-Nya.</li>
+                                        <li>Ikhlas, tawakal, ridha atas takdir, serta sabar atas musibah.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="glass-card rounded-xl overflow-hidden">
+                                <button onclick="toggleAccordion('materi2')" class="w-full p-3 flex justify-between items-center text-left bg-emerald-950/10 hover:bg-emerald-950/30">
+                                    <span class="font-semibold text-xs md:text-sm text-emerald-400 flex items-center gap-2">
+                                        <i class="fa-solid fa-comment-dots"></i> 2. Iqrarun bil Lisan (Ucapan)
+                                    </span>
+                                    <i id="icon-materi2" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200"></i>
+                                </button>
+                                <div id="content-materi2" class="hidden p-3 text-xs text-slate-300 border-t border-emerald-500/10 space-y-2 bg-slate-900/40">
+                                    <p class="font-medium text-white mb-1">Mencakup 7 cabang keimanan yang terwujud melalui tutur kata:</p>
+                                    <ul class="list-disc pl-4 space-y-1 text-slate-400">
+                                        <li>Membaca kalimat Thayyibah (terutama tahlil).</li>
+                                        <li><strong class="text-slate-200">Membaca Al-Qur'an</strong> serta mempelajarinya.</li>
+                                        <li>Mengajarkan ilmu yang bermanfaat kepada sesama.</li>
+                                        <li>Berdoa, berdzikir, dan menjaga lisan dari ucapan buruk/dusta.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="glass-card rounded-xl overflow-hidden">
+                                <button onclick="toggleAccordion('materi3')" class="w-full p-3 flex justify-between items-center text-left bg-emerald-950/10 hover:bg-emerald-950/30">
+                                    <span class="font-semibold text-xs md:text-sm text-emerald-400 flex items-center gap-2">
+                                        <i class="fa-solid fa-hands-holding"></i> 3. 'Amalun bil Arkan (Anggota Tubuh)
+                                    </span>
+                                    <i id="icon-materi3" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200"></i>
+                                </button>
+                                <div id="content-materi3" class="hidden p-3 text-xs text-slate-300 border-t border-emerald-500/10 space-y-2 bg-slate-900/40">
+                                    <p class="font-medium text-white mb-1">Mencakup 40 cabang keimanan yang diwujudkan lewat amal perbuatan nyata sehari-hari:</p>
+                                    <ul class="list-disc pl-4 space-y-1 text-slate-400">
+                                        <li>Mendirikan shalat, menunaikan zakat, puasa, dan haji.</li>
+                                        <li><strong class="text-slate-200">Berbakti kepada orang tua (birrul walidain)</strong> dan silaturahmi.</li>
+                                        <li>Menegakkan keadilan, amru bil ma'ruf nahyu 'anil munkar.</li>
+                                        <li>Menyingkirkan batu/duri dari jalanan umum.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= TAB: EVALUASI INTERAKTIF ================= -->
+                    <div id="panel-evaluasi" class="hidden space-y-4 animate-fade-in">
+                        <!-- Header Evaluasi -->
+                        <div class="border-l-4 border-emerald-500 pl-3 py-1 flex justify-between items-center">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-100">Kuis Evaluasi Interaktif</h2>
+                                <p class="text-xs text-slate-400">Uji pemahaman Anda melalui 10 soal pilihan ganda</p>
+                            </div>
+                            <!-- Live Score Badge -->
+                            <div class="text-right">
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg flex items-center gap-2">
+                                    <i class="fa-solid fa-trophy text-amber-500"></i> Score: <span id="live-score">0</span>/100
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar Soal -->
+                        <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden mt-2">
+                            <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-2 w-0 transition-all duration-300"></div>
+                        </div>
+
+                        <!-- Area Konten Pertanyaan -->
+                        <div id="quiz-content" class="space-y-4">
+                            <!-- Pertanyaan template akan disuntikkan secara dinamis oleh JavaScript -->
+                            <div class="glass-card p-4 rounded-xl relative">
+                                <div class="absolute -top-3 -left-2 bg-emerald-600 px-3 py-1 rounded-lg text-xs font-extrabold shadow-lg">
+                                    SOAL <span id="curr-q-index">1</span> dari 10
+                                </div>
+                                <p id="quiz-question-text" class="text-xs md:text-sm font-semibold text-slate-100 mt-3 pt-2 leading-relaxed">
+                                    Sedang memuat pertanyaan...
+                                </p>
+                            </div>
+
+                            <!-- Opsi Pilihan Jawaban (A-E) -->
+                            <div class="grid gap-2" id="quiz-options-container">
+                                <!-- Opsi disuntik secara dinamis -->
+                            </div>
+
+                            <!-- Tombol Navigasi Kuis -->
+                            <div class="flex justify-between items-center pt-2">
+                                <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                    <i class="fa-solid fa-chevron-left mr-1"></i> Kembali
+                                </button>
+                                <button onclick="nextQuestion()" id="btn-next" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition duration-200 shadow-md shadow-emerald-900/40">
+                                    Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hasil Akhir Kuis (Akan ditampilkan saat selesai) -->
+                        <div id="quiz-result-panel" class="hidden text-center space-y-5 p-6 rounded-2xl bg-slate-900/60 border border-emerald-500/20">
+                            <div class="relative inline-block">
+                                <div class="w-24 h-24 mx-auto rounded-full bg-emerald-500/10 flex items-center justify-center border-4 border-emerald-500/40">
+                                    <i class="fa-solid fa-medal text-4xl text-amber-400"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-100">Evaluasi Selesai!</h3>
+                                <p class="text-xs text-slate-400 mt-1">Berikut adalah rincian performa belajar Anda:</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto text-left">
+                                <div class="bg-slate-950/40 p-3 rounded-xl border border-white/5">
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Nilai Akhir</span>
+                                    <strong id="res-score" class="text-2xl text-amber-400 gold-glow">80</strong>
+                                </div>
+                                <div class="bg-slate-950/40 p-3 rounded-xl border border-white/5">
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Benar / Salah</span>
+                                    <strong id="res-ratio" class="text-lg text-emerald-400">8 <span class="text-slate-500">/ 2</span></strong>
+                                </div>
+                            </div>
+
+                            <div id="feedback-msg" class="text-xs text-slate-300 max-w-sm mx-auto bg-emerald-950/20 p-3 rounded-xl border border-emerald-500/10">
+                                Sangat bagus! Tingkatkan terus pemahaman Anda mengenai Syu'abul Iman dalam kehidupan sehari-hari.
+                            </div>
+
+                            <button onclick="resetQuiz()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition duration-200 shadow-lg shadow-emerald-900/40 inline-flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-right animate-spin-slow"></i> Coba Kuis Lagi
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- 10 KANAN FUL: Visualisasi Pohon Iman 3D (Assemblr) -->
+            <div class="w-full md:w-1/2 flex flex-col bg-slate-950 relative">
+                
+                <!-- Ribbon Indikator 3D -->
+                <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
+                    <span class="bg-emerald-600/95 text-white font-extrabold text-[10px] tracking-wider px-3 py-1.5 rounded-lg shadow-lg uppercase flex items-center gap-1.5 backdrop-blur-md">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                        </span>
+                        Sandbox Simulasi 3D
+                    </span>
+                </div>
+
+                <!-- Judul Mini Overlap untuk Iframe -->
+                <div class="absolute bottom-4 left-4 right-4 z-20 glass-panel bg-slate-950/80 p-3 rounded-xl border border-emerald-500/20 flex justify-between items-center">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-dot text-amber-400 animate-pulse text-xs"></i>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-100">3D Interactive Assemblr Space</h4>
+                            <p class="text-[10px] text-slate-400">Mempelajari struktur "Pohon Iman" secara visual</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="toggleIframeFullscreen()" class="p-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 rounded-lg text-xs transition border border-emerald-500/20" title="Layar Penuh Simulasi">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Container Iframe Assemblr World -->
+                <div id="iframe-container" class="w-full h-full relative z-10 transition-all duration-300">
+                    <iframe 
+                        id="assemblr-iframe"
+                        src="https://viewer.assemblrworld.com/Embed/-m7tj92SdSE58vjrCbbP" 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowfullscreen
+                        class="w-full h-full border-0"
+                        title="Assemblr 3D Player - Pohon Iman">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer status interaktif / mini warning -->
+        <footer class="bg-slate-950 px-6 py-2 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-400 z-10">
+            <div>
+                <span>Gunakan resolusi minimal <strong class="text-emerald-400">1280x720</strong> untuk pengalaman belajar yang optimal.</span>
+            </div>
+            <div class="flex items-center gap-3 mt-1 sm:mt-0">
+                <span class="flex items-center gap-1"><i class="fa-solid fa-bolt text-amber-500"></i> Disusun di Jayapura</span>
+                <span>•</span>
+                <span>Rilis v2.0-Fase-E</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        /* ================= DATA SOAL KUIS (10 Soal, 5 Opsi, Syu'abul Iman) ================= */
+        const quizData = [
+            {
+                question: "Secara bahasa (lughawi), kata Syu'abul Iman memiliki arti penting yaitu...",
+                options: [
+                    "Akar tunggang dari sebatang pohon keimanan",
+                    "Dahan atau cabang-cabang pilar keimanan",
+                    "Buah manis hasil pengamalan ajaran syariat",
+                    "Rukun-rukun wajib yang melandasi ibadah",
+                    "Batang kokoh pelindung sendi-sendi tauhid"
+                ],
+                correctIndex: 1,
+                reason: "Syu'abul Iman berasal dari kata Syu'bah (cabang/bagian) dan Al-Iman (kepercayaan/keimanan), yang berarti dahan atau cabang-cabang iman."
+            },
+            {
+                question: "Berdasarkan hadits sahih yang diriwayatkan oleh Bukhari & Muslim, iman seorang muslim terdiri dari lebih dari ... cabang.",
+                options: [
+                    "50 cabang keimanan",
+                    "60 cabang keimanan",
+                    "70 cabang keimanan",
+                    "80 cabang keimanan",
+                    "90 cabang keimanan"
+                ],
+                correctIndex: 2,
+                reason: "Rasulullah bersabda: 'Al-Imaanu bidh'un wa sab'uuna syu'batan' yang bermakna iman memiliki tujuh puluh lebih cabang (77 cabang)."
+            },
+            {
+                question: "Cabang iman yang paling pertama dan paling utama serta menduduki derajat tertinggi adalah...",
+                options: [
+                    "Mencintai orang tua di atas segalanya",
+                    "Menunaikan ibadah haji bila mampu secara finansial",
+                    "Melafalkan ikrar tauhid 'Laa ilaha illallah'",
+                    "Menyingkirkan batu berbahaya dari jalanan umum",
+                    "Mendirikan salat fardhu tepat waktu berjamaah"
+                ],
+                correctIndex: 2,
+                reason: "Hadits menyebutkan 'fa-afdhaluhaa qoulu Laa ilaaha illallah' yang artinya cabang paling mulia adalah mengikrarkan kalimat tauhid."
+            },
+            {
+                question: "Cabang keimanan yang berkaitan dengan keyakinan, akidah, dan keikhlasan hati dikelompokkan ke dalam pilar...",
+                options: [
+                    "Amalun bil arkan (perbuatan badan)",
+                    "Iqrarun bil lisan (ucapan lisan)",
+                    "Ma'rifatun bil qalbi (keyakinan hati)",
+                    "Ihsanun bil muamalah (interaksi sosial)",
+                    "Khaufun bil ibadah (ketakutan beribadah)"
+                ],
+                correctIndex: 2,
+                reason: "Ma'rifatun bil Qalbi secara harfiah artinya mengenal/meyakini dengan hati, yang mencakup 30 cabang iman terkait akidah."
+            },
+            {
+                question: "Berikut ini yang merupakan contoh konkret pengamalan Syu'abul Iman dalam aspek Iqrarun bil Lisan adalah...",
+                options: [
+                    "Membayar zakat fitrah dan mal tepat waktu",
+                    "Berbakti kepada kedua orang tua sepenuh hati",
+                    "Senantiasa berdzikir dan membaca kitab suci Al-Qur'an",
+                    "Menjauhi perbuatan syirik yang merusak tauhid",
+                    "Menyisihkan uang saku untuk sedekah anak yatim"
+                ],
+                correctIndex: 2,
+                reason: "Berdzikir, berdoa, membaca Al-Qur'an, dan memberi nasihat kebaikan menggunakan indra mulut/lisan masuk kategori Iqrarun bil Lisan."
+            },
+            {
+                question: "Dalam hadits digambarkan bahwa cabang iman yang paling sederhana (paling rendah derajatnya) adalah...",
+                options: [
+                    "Tersenyum ramah kepada sesama saudara muslim",
+                    "Menghindari berbicara sia-sia dalam perkumpulan",
+                    "Menyingkirkan gangguan atau duri dari jalan umum",
+                    "Memberi bantuan sekecil apapun kepada dhuafa",
+                    "Mengenakan pakaian yang bersih saat beribadah"
+                ],
+                correctIndex: 2,
+                reason: "Hadits penutup berbunyi: 'wa adnaahaa imaathatul adzaa 'anith thariiq' yang berarti cabang paling rendah adalah menyingkirkan rintangan dari jalan."
+            },
+            {
+                question: "Berapakah jumlah rincian cabang keimanan yang tergolong dalam dimensi perbuatan nyata anggota badan ('Amalun bil Arkan)?",
+                options: [
+                    "7 Cabang keimanan",
+                    "30 Cabang keimanan",
+                    "40 Cabang keimanan",
+                    "77 Cabang keimanan",
+                    "63 Cabang keimanan"
+                ],
+                correctIndex: 2,
+                reason: "Kelompok perbuatan nyata anggota badan ('amalun bil arkan) terdiri atas 40 cabang keimanan yang menyangkut amal ibadah fisik & sosial."
+            },
+            {
+                question: "Seorang siswa di SMA N 8 Kota Jayapura jujur ketika ulangan dan mengembalikan dompet guru yang jatuh. Tindakan ini mencerminkan pilar iman...",
+                options: [
+                    "Ma'rifatun bil lisan saja",
+                    "Hanya Iqrarun bil qalbi",
+                    "Gabungan antara 'Amalun bil arkan dan ketulusan hati",
+                    "Keyakinan gaib belaka",
+                    "Penghayatan yang pasif tanpa aksi"
+                ],
+                correctIndex: 2,
+                reason: "Tindakan jujur saat ulangan dan mengembalikan dompet adalah amalan anggota badan ('Amalun bil Arkan) yang didasari kejujuran hati."
+            },
+            {
+                question: "Salah satu hikmah penting ketika seseorang telah mengimplementasikan keseluruhan Syu'abul Iman dalam kesehariannya adalah...",
+                options: [
+                    "Pasti terbebas dari seluruh ujian hidup di dunia",
+                    "Mendapatkan pengakuan serta sertifikasi kesalehan",
+                    "Merasakan manisnya iman (Halawatul Iman) serta kedamaian jiwa",
+                    "Memiliki kekayaan materi yang melimpah tiada habis",
+                    "Dikenal sebagai ulama besar yang disegani semua pihak"
+                ],
+                correctIndex: 2,
+                reason: "Mengamalkan cabang-cabang iman secara utuh menghadirkan ketenangan spiritual sejati dan manisnya keimanan (Halawatul Iman)."
+            },
+            {
+                question: "Jika seorang mukmin mengklaim beriman namun sering memfitnah tetangga dan enggan menolong sesama, maka status keimanannya adalah...",
+                options: [
+                    "Gugur seluruhnya dan langsung menjadi kafir murtad",
+                    "Tetap sempurna karena yang terpenting adalah hatinya",
+                    "Mengalami penurunan kualitas atau belum sempurna cabang imannya",
+                    "Dianggap murni karena lisan tidak mempengaruhi iman",
+                    "Diterima sepenuhnya tanpa ada catatan evaluasi amal"
+                ],
+                correctIndex: 2,
+                reason: "Iman adalah kesatuan utuh antara hati, lisan, dan amal. Jika amalnya buruk, maka kesempurnaan imannya berkurang (cabang imannya belum lengkap)."
+            }
+        ];
+
+        /* ================= INITIAL STATE MANAGEMENT ================= */
+        let currentTab = 'tujuan';
+        let currentQuestion = 0;
+        let userAnswers = Array(10).fill(null);
+        let activeAccordion = null;
+
+        /* ================= TAB NAVIGATION ================= */
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // Hide all panels
+            document.getElementById('panel-tujuan').classList.add('hidden');
+            document.getElementById('panel-materi').classList.add('hidden');
+            document.getElementById('panel-evaluasi').classList.add('hidden');
+            
+            // Reset nav styles
+            const tabs = ['tujuan', 'materi', 'evaluasi'];
+            tabs.forEach(t => {
+                const tabEl = document.getElementById(`tab-${t}`);
+                tabEl.className = "flex-1 py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-slate-100 hover:bg-white/5";
+            });
+
+            // Show active panel & set style
+            document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+            const activeTabEl = document.getElementById(`tab-${tabId}`);
+            activeTabEl.className = "flex-1 py-2.5 px-3 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-emerald-600 text-white shadow-lg shadow-emerald-900/40";
+        }
+
+        /* ================= MATERI ACCORDION ================= */
+        function toggleAccordion(materiId) {
+            const content = document.getElementById(`content-${materiId}`);
+            const icon = document.getElementById(`icon-${materiId}`);
+            
+            // Close other if active
+            if (activeAccordion && activeAccordion !== materiId) {
+                document.getElementById(`content-${activeAccordion}`).classList.add('hidden');
+                document.getElementById(`icon-${activeAccordion}`).classList.remove('rotate-180');
+            }
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+                activeAccordion = materiId;
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+                activeAccordion = null;
+            }
+        }
+
+        /* ================= EVALUASI INTERACTIVE QUIZ ================= */
+        function renderQuizQuestion() {
+            const data = quizData[currentQuestion];
+            
+            // Update question info
+            document.getElementById('curr-q-index').innerText = currentQuestion + 1;
+            document.getElementById('quiz-question-text').innerText = data.question;
+            
+            // Render progress bar
+            const percent = ((currentQuestion) / 10.0) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            // Render options (A-E)
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+
+            data.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestion] === idx;
+                let optClass = "w-full p-3 rounded-xl text-xs text-left transition duration-200 border text-slate-300 ";
+                
+                if (isSelected) {
+                    optClass += "bg-emerald-500/10 border-emerald-500 text-emerald-400 font-semibold shadow-inner";
+                } else {
+                    optClass += "bg-slate-900/30 border-white/5 hover:border-emerald-500/40 hover:bg-emerald-500/5";
+                }
+
+                // Dynamic icon representation for options A-E
+                const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+                
+                const btn = document.createElement('button');
+                btn.className = optClass;
+                btn.onclick = () => selectOption(idx);
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="h-6 w-6 rounded bg-slate-800 text-slate-400 font-extrabold flex items-center justify-center text-[10px] shrink-0 ${isSelected ? 'bg-emerald-500 text-slate-950' : ''}">
+                            ${optionLetters[idx]}
+                        </span>
+                        <span>${opt}</span>
+                    </div>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Handle Nav Button States
+            document.getElementById('btn-prev').disabled = currentQuestion === 0;
+            if (currentQuestion === 9) {
+                document.getElementById('btn-next').innerHTML = `Selesai & Kumpul <i class="fa-solid fa-square-poll-vertical ml-1 text-amber-400"></i>`;
+            } else {
+                document.getElementById('btn-next').innerHTML = `Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>`;
+            }
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentQuestion] = idx;
+            renderQuizQuestion();
+            calculateLiveScore();
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuizQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === null) {
+                // Menampilkan notifikasi modal mini alih-alih alert bawaan browser
+                showNotification("Perhatian", "Silakan pilih salah satu opsi jawaban sebelum melanjutkan.", "info");
+                return;
+            }
+
+            if (currentQuestion < 9) {
+                currentQuestion++;
+                renderQuizQuestion();
+            } else {
+                // Tampilkan Hasil Akhir
+                showResultPanel();
+            }
+        }
+
+        function calculateLiveScore() {
+            let correctCount = 0;
+            userAnswers.forEach((ans, i) => {
+                if (ans === quizData[i].correctIndex) {
+                    correctCount++;
+                }
+            });
+            document.getElementById('live-score').innerText = correctCount * 10;
+        }
+
+        function showResultPanel() {
+            // Sembunyikan content kuis
+            document.getElementById('quiz-content').classList.add('hidden');
+            
+            // Hitung skor akhir
+            let correctCount = 0;
+            userAnswers.forEach((ans, i) => {
+                if (ans === quizData[i].correctIndex) correctCount++;
+            });
+            const score = correctCount * 10;
+            
+            // Update view hasil
+            document.getElementById('quiz-progress-bar').style.width = `100%`;
+            document.getElementById('res-score').innerText = score;
+            document.getElementById('res-ratio').innerHTML = `${correctCount} <span class="text-slate-500">/ ${10 - correctCount}</span>`;
+            
+            // Custom feedback message berdasarkan skor
+            let feedback = "";
+            if (score === 100) {
+                feedback = "Luar biasa! Sempurna. Anda telah menguasai seluruh aspek Syu'abul Iman secara mendalam. Pertahankan prestasi Anda!";
+            } else if (score >= 80) {
+                feedback = "Sangat Baik! Pemahaman Anda mengenai Syu'abul Iman sudah sangat solid. Selamat atas pencapaiannya!";
+            } else if (score >= 60) {
+                feedback = "Cukup Baik. Anda sudah memahami garis besar materi, namun silakan baca kembali kluster pilar iman untuk menyempurnakan.";
+            } else {
+                feedback = "Belum tuntas. Jangan berkecil hati! Silakan pelajari kembali uraian materi di tab tengah dan coba kuis ini kembali.";
+            }
+            document.getElementById('feedback-msg').innerText = feedback;
+
+            // Tampilkan panel hasil
+            document.getElementById('quiz-result-panel').classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            userAnswers = Array(10).fill(null);
+            document.getElementById('live-score').innerText = 0;
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        /* ================= 3D SIMULATION ADDITIONAL LOGIC ================= */
+        function toggleIframeFullscreen() {
+            const iframe = document.getElementById('assemblr-iframe');
+            if (iframe.requestFullscreen) {
+                iframe.requestFullscreen();
+            } else if (iframe.webkitRequestFullscreen) { /* Safari */
+                iframe.webkitRequestFullscreen();
+            } else if (iframe.msRequestFullscreen) { /* IE11 */
+                iframe.msRequestFullscreen();
+            }
+        }
+
+        /* ================= CUSTOM POPUP NOTIFICATION SYSTEM ================= */
+        function showNotification(title, message, type) {
+            // Buat elemen banner alert indah di dalam DOM secara dinamis
+            const banner = document.createElement('div');
+            banner.className = "fixed top-6 left-1/2 transform -translate-x-1/2 z-50 px-5 py-3 rounded-2xl border flex items-center gap-3 shadow-2xl animate-bounce bg-slate-900 border-amber-500/50 text-slate-100 max-w-sm";
+            banner.innerHTML = `
+                <i class="fa-solid fa-triangle-exclamation text-amber-500 text-lg"></i>
+                <div class="text-left">
+                    <h5 class="text-xs font-bold text-amber-400">${title}</h5>
+                    <p class="text-[11px] text-slate-300">${message}</p>
+                </div>
+            `;
+            document.body.appendChild(banner);
+            setTimeout(() => {
+                banner.remove();
+            }, 3000);
+        }
+
+        /* ================= KICKSTART APPLICATION ================= */
+        window.onload = function() {
+            // Inisialisasi Kuis pada render pertama
+            renderQuizQuestion();
+        };
+    </script>
+</body>
+</html>
